@@ -83,7 +83,7 @@
       "name": "KK Featured Collection",
       "settings": {
         "heading": "Skin Care Essentials",
-        "collection": "",
+        "collection": "skin-care",
         "limit": 4,
         "columns": 4,
         "button_label": "Shop all"
@@ -94,7 +94,7 @@
       "name": "KK Featured Collection",
       "settings": {
         "heading": "Hair Care Essentials",
-        "collection": "",
+        "collection": "hair-care",
         "limit": 4,
         "columns": 4,
         "button_label": "Shop all"
