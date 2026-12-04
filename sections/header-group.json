@@ -38,7 +38,7 @@
     "header": {
       "type": "header",
       "custom_css": [
-        ".section-header, .header-wrapper {border-bottom: 3px solid #c9a84c; }"
+        ".header-wrapper {border-bottom: 3px solid #c9a84c;}"
       ],
       "settings": {
         "logo_position": "middle-left",
