@@ -216,8 +216,8 @@
           "background": "#6b3a8c",
           "background_gradient": "",
           "text": "#f8f3ee",
-          "button": "#121212",
-          "button_label": "#ffffff",
+          "button": "#C9A84C",
+          "button_label": "#2E2E2E",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }
