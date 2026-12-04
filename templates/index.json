@@ -67,7 +67,7 @@
         "view_all_style": "solid",
         "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "image_ratio": "square",
-        "image_shape": "blob",
+        "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": true,
         "show_rating": false,
