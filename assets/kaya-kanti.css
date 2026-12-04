@@ -1,0 +1,4 @@
+h1, h2, h3 { letter-spacing: 0.02em; }
+.card-wrapper { transition: transform .25s ease, box-shadow .25s ease; }
+.card-wrapper:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(107, 58, 140, .15); }
+.button { text-transform: uppercase; letter-spacing: .08em; }
