@@ -216,10 +216,10 @@
           "background": "#6b3a8c",
           "background_gradient": "",
           "text": "#f8f3ee",
-          "button": "#C9A84C",
-          "button_label": "#2E2E2E",
-          "secondary_button_label": "#121212",
-          "shadow": "#121212"
+          "button": "#c9a84c",
+          "button_label": "#F8F3EE",
+          "secondary_button_label": "#F8F3EE",
+          "shadow": "#C9A84C"
         }
       }
     }
