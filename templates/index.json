@@ -74,7 +74,7 @@
         "quick_add": "standard",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 44,
+        "padding_top": 36,
         "padding_bottom": 36
       }
     },
@@ -82,26 +82,28 @@
       "type": "kk-featured-collection",
       "name": "KK Featured Collection",
       "settings": {
-        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "heading": "Skin Care Essentials",
         "collection": "skin-care",
         "limit": 4,
         "columns": 4,
         "button_label": "Shop all",
-        "show_price": true
+        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "kk_featured_collection_iwBPKY": {
       "type": "kk-featured-collection",
       "name": "KK Featured Collection",
       "settings": {
-        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "heading": "Hair Care Essentials",
         "collection": "hair-care",
         "limit": 4,
         "columns": 4,
         "button_label": "Shop all",
-        "show_price": true
+        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     }
   },
