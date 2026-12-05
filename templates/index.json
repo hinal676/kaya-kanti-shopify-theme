@@ -82,6 +82,7 @@
       "type": "kk-featured-collection",
       "name": "KK Featured Collection",
       "settings": {
+        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "heading": "Skin Care Essentials",
         "collection": "skin-care",
         "limit": 4,
@@ -94,6 +95,7 @@
       "type": "kk-featured-collection",
       "name": "KK Featured Collection",
       "settings": {
+        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "heading": "Hair Care Essentials",
         "collection": "hair-care",
         "limit": 4,
