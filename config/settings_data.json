@@ -43,11 +43,11 @@
     "inputs_shadow_horizontal_offset": 0,
     "inputs_shadow_vertical_offset": 4,
     "inputs_shadow_blur": 5,
-    "card_style": "standard",
+    "card_style": "card",
     "card_image_padding": 0,
-    "card_text_alignment": "left",
+    "card_text_alignment": "center",
     "card_color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
-    "card_border_thickness": 0,
+    "card_border_thickness": 2,
     "card_border_opacity": 10,
     "card_corner_radius": 0,
     "card_shadow_opacity": 0,
@@ -58,7 +58,7 @@
     "collection_card_image_padding": 0,
     "collection_card_text_alignment": "center",
     "collection_card_color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
-    "collection_card_border_thickness": 0,
+    "collection_card_border_thickness": 2,
     "collection_card_border_opacity": 10,
     "collection_card_corner_radius": 0,
     "collection_card_shadow_opacity": 0,
@@ -208,7 +208,7 @@
           "button": "#6b3a8c",
           "button_label": "#c9a84c",
           "secondary_button_label": "#c9a84c",
-          "shadow": "#AB82B7"
+          "shadow": "#ab82b7"
         }
       },
       "scheme-7876746b-d201-4184-a51b-e86c997a9f8a": {
