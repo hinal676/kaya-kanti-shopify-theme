@@ -36,8 +36,8 @@
         "button"
       ],
       "settings": {
-        "image": "shopify://shop_images/bestseller-collection-image.png",
-        "image_2": "shopify://shop_images/skin-care-collection-image.png",
+        "image": "shopify://shop_images/hero-image-1.png",
+        "image_2": "shopify://shop_images/hero-image-2.png",
         "image_overlay_opacity": 40,
         "image_height": "medium",
         "image_behavior": "ambient",
@@ -45,7 +45,7 @@
         "desktop_content_alignment": "center",
         "show_text_box": false,
         "color_scheme": "scheme-3",
-        "stack_images_on_mobile": true,
+        "stack_images_on_mobile": false,
         "mobile_content_alignment": "center",
         "show_text_below": false
       }
@@ -54,12 +54,12 @@
       "type": "featured-collection",
       "settings": {
         "collection": "all",
-        "products_to_show": 9,
+        "products_to_show": 8,
         "title": "Featured products",
         "heading_size": "h1",
         "description": "",
         "show_description": false,
-        "description_style": "subtitle",
+        "description_style": "body",
         "columns_desktop": 3,
         "enable_desktop_slider": true,
         "full_width": false,
@@ -67,13 +67,13 @@
         "view_all_style": "solid",
         "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "image_ratio": "square",
-        "image_shape": "blob",
+        "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": true,
         "show_rating": false,
         "quick_add": "standard",
         "columns_mobile": "2",
-        "swipe_on_mobile": false,
+        "swipe_on_mobile": true,
         "padding_top": 44,
         "padding_bottom": 36
       }
@@ -82,22 +82,26 @@
       "type": "kk-featured-collection",
       "name": "KK Featured Collection",
       "settings": {
+        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "heading": "Skin Care Essentials",
         "collection": "skin-care",
         "limit": 4,
         "columns": 4,
-        "button_label": "Shop all"
+        "button_label": "Shop all",
+        "show_price": true
       }
     },
     "kk_featured_collection_iwBPKY": {
       "type": "kk-featured-collection",
       "name": "KK Featured Collection",
       "settings": {
+        "color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
         "heading": "Hair Care Essentials",
         "collection": "hair-care",
         "limit": 4,
         "columns": 4,
-        "button_label": "Shop all"
+        "button_label": "Shop all",
+        "show_price": true
       }
     }
   },
