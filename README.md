@@ -111,7 +111,7 @@ What it does:
 | -------------------------------------------------------------------------------- |
 | ![Homepage Lighthouse Audit](screenshots/lighthouse-homepage-mobile.png)         |
 | Product Page Audit                                                               |
-| ---                                                                              |
+| ---------------------------------------------------------------------------------|
 | ![Product Page Lighthouse Audit](screenshots/lighthouse-product-page-mobile.png) |
 
 ---
