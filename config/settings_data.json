@@ -15,7 +15,7 @@
     "type_header_font": "dm_serif_display_n4",
     "heading_scale": 120,
     "type_body_font": "assistant_n4",
-    "body_scale": 130,
+    "body_scale": 110,
     "page_width": 1200,
     "spacing_sections": 0,
     "spacing_grid_horizontal": 8,
@@ -24,8 +24,8 @@
     "animations_hover_elements": "none",
     "buttons_border_thickness": 1,
     "buttons_border_opacity": 100,
-    "buttons_radius": 0,
-    "buttons_shadow_opacity": 0,
+    "buttons_radius": 16,
+    "buttons_shadow_opacity": 55,
     "buttons_shadow_horizontal_offset": 0,
     "buttons_shadow_vertical_offset": 4,
     "buttons_shadow_blur": 5,
@@ -46,7 +46,7 @@
     "card_style": "standard",
     "card_image_padding": 0,
     "card_text_alignment": "left",
-    "card_color_scheme": "scheme-2",
+    "card_color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
     "card_border_thickness": 0,
     "card_border_opacity": 10,
     "card_corner_radius": 0,
@@ -54,10 +54,10 @@
     "card_shadow_horizontal_offset": 0,
     "card_shadow_vertical_offset": 4,
     "card_shadow_blur": 5,
-    "collection_card_style": "standard",
+    "collection_card_style": "card",
     "collection_card_image_padding": 0,
-    "collection_card_text_alignment": "left",
-    "collection_card_color_scheme": "scheme-2",
+    "collection_card_text_alignment": "center",
+    "collection_card_color_scheme": "scheme-fab4cc14-c815-4c6f-b0e3-26d28e46ab6c",
     "collection_card_border_thickness": 0,
     "collection_card_border_opacity": 10,
     "collection_card_corner_radius": 0,
@@ -208,7 +208,7 @@
           "button": "#6b3a8c",
           "button_label": "#c9a84c",
           "secondary_button_label": "#c9a84c",
-          "shadow": "#2e2e2e"
+          "shadow": "#AB82B7"
         }
       },
       "scheme-7876746b-d201-4184-a51b-e86c997a9f8a": {
@@ -217,9 +217,9 @@
           "background_gradient": "",
           "text": "#f8f3ee",
           "button": "#c9a84c",
-          "button_label": "#F8F3EE",
-          "secondary_button_label": "#F8F3EE",
-          "shadow": "#C9A84C"
+          "button_label": "#f8f3ee",
+          "secondary_button_label": "#f8f3ee",
+          "shadow": "#c9a84c"
         }
       }
     }

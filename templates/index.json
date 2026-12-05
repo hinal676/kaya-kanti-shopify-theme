@@ -59,7 +59,7 @@
         "heading_size": "h1",
         "description": "",
         "show_description": false,
-        "description_style": "subtitle",
+        "description_style": "body",
         "columns_desktop": 3,
         "enable_desktop_slider": true,
         "full_width": false,
@@ -73,7 +73,7 @@
         "show_rating": false,
         "quick_add": "standard",
         "columns_mobile": "2",
-        "swipe_on_mobile": false,
+        "swipe_on_mobile": true,
         "padding_top": 44,
         "padding_bottom": 36
       }
