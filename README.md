@@ -24,13 +24,21 @@ A live Shopify storefront for **Kaya Kanti**, an Indian organic skincare and hai
 | -------------------------------------- |
 | ![Cart](screenshots/cart-subtotal.png) |
 
-| Custom section in the theme editor                             | Test order in Admin                   |
-| -------------------------------------------------------------- | ------------------------------------- |
-| ![Custom section](screenshots/theme-editor-custom-section.png) | ![Order](screenshots/admin-order.png) |
+| Custom section in the theme editor                             |
+| -------------------------------------------------------------- |
+| ![Custom section](screenshots/theme-editor-custom-section.png) |
 
-| URL Redirects                                   | Product SEO Listing                                               |
-| ----------------------------------------------- | ----------------------------------------------------------------- |
-| ![URL Redirects](screenshots/url-redirects.png) | ![Technical SEO Metadata](screenshots/technical-seo-metadata.png) |
+| Test order in Admin                   |
+| ------------------------------------- |
+| ![Order](screenshots/admin-order.png) |
+
+| Product SEO Listing                                               |
+| ----------------------------------------------------------------- |
+| ![Technical SEO Metadata](screenshots/technical-seo-metadata.png) |
+
+| URL Redirects                                   |
+| ----------------------------------------------- |
+| ![URL Redirects](screenshots/url-redirects.png) |
 
 ---
 
