@@ -2,7 +2,7 @@
 
 A live Shopify storefront for **Kaya Kanti**, an Indian organic skincare and haircare brand. I first built the brand as a pure Node.js app ([Node.js version](https://github.com/hinal676/kaya-kanti-nodejs-ecommerce)) to learn how e-commerce works from scratch, then rebuilt it on Shopify the way a real team would: products and collections in the Admin, a customized Dawn theme, a custom Liquid section, and technical SEO.
 
-**Live store:** `<YOUR-STORE>.myshopify.com`
+**Live store:** `https://f9a9te-fc.myshopify.com`
 **Theme code:** this repository
 **Role focus:** Shopify and E-commerce Developer (Liquid, theme customization, SEO, performance)
 

@@ -11,14 +11,7 @@
   "sections": {
     "main": {
       "type": "main-search",
-      "custom_css": [
-        "section,.template-search,.template-search .gradient,.product-grid-container {background: #f8f3ee !important;}",
-        "h1,h2,h3,p,a,label {color: #3a2548;}",
-        "h1,h2,h3 {font-family: \"DM Serif Display\", serif;}",
-        "p,a,label,input,select,span,button {font-family: \"Assistant\", sans-serif;}",
-        "input,select {background: #f8f3ee; color: #2e1a3d;}",
-        "button[type=\"submit\"] {background: #6b3a8c; color: #c9a84c;}"
-      ],
+      "custom_css": [],
       "settings": {
         "columns_desktop": 3,
         "columns_mobile": "2",
