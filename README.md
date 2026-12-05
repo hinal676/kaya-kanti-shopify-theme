@@ -88,7 +88,13 @@ What it does:
 - **Product metadata:** a unique SEO title and meta description on every product, collection and the homepage, kept within recommended lengths (about 60 and 155 characters).
 - **Image alt text** on product, collection and hero images.
 - **Clean, keyword-based URL handles** such as `/products/organic-rose-face-serum`.
-- **Image optimization:** compressed images to WebP and resized them to a consistent square ratio. Example: `<IMAGE-NAME>` went from `<BEFORE> KB` to `<AFTER> KB`.
+- **Image optimization:** compressed images to WebP and resized them to a consistent square ratio.
+- **Example**
+  | Product Image | Before (Original) | After (WebP) | Size Reduction |
+  | --------------------------------------------- | --------------------- | ------------ | -------------- |
+  | Castor Oil Overnight Serum (100 ml) — Image 1 | 1.06 MB (1,085.44 KB) | 75 KB | ~93.1% |
+  | Castor Oil Overnight Serum (100 ml) — Image 2 | 767.77 KB | 32.63 KB | ~95.7% |
+  | Onion Black Seed Hair Oil (100 ml) | 387 KB | 36.03 KB | ~90.7% |
 
 ### 5. Testing and quality
 
@@ -96,23 +102,30 @@ What it does:
 - Checked responsive behaviour with Chrome DevTools at 360, 768 and 1440 px.
 - Ran Lighthouse (mobile) on the live store:
 
-| Page    | Performance | Accessibility | Best Practices | SEO   |
-| ------- | ----------- | ------------- | -------------- | ----- |
-| Home    | `<X>`       | `<X>`         | `<X>`          | `<X>` |
-| Product | `<X>`       | `<X>`         | `<X>`          | `<X>` |
+| Page    | Performance | Accessibility | Best Practices | SEO     |
+| ------- | ----------- | ------------- | -------------- | ------- |
+| Home    | `<85>`      | `<97>`        | `<96>`         | `<100>` |
+| Product | `<83>`      | `<90>`        | `<96>`         | `<100>` |
+
+| Homepage Audit                                                                   |
+| -------------------------------------------------------------------------------- |
+| ![Homepage Lighthouse Audit](screenshots/lighthouse-homepage-mobile.png)         |
+| Product Page Audit                                                               |
+| ---                                                                              |
+| ![Product Page Lighthouse Audit](screenshots/lighthouse-product-page-mobile.png) |
 
 ---
 
 ## From Node.js to Shopify
 
-| Node.js version                       | Shopify version                                            |
-| ------------------------------------- | ---------------------------------------------------------- |
-| `products.json`                       | Products, collections and tags in the Admin                |
-| HTML templates with `{%PLACEHOLDER%}` | Liquid sections and templates (`{{ product.title }}`)      |
-| Custom routing in `app.js`            | Shopify routes (`/products/handle`, `/collections/handle`) |
-| `localStorage` cart                   | Shopify's server-side cart                                 |
-| Hand-calculated 10% tax               | Shopify tax and shipping settings                          |
-| Hand-built checkout                   | Shopify checkout with Cash on Delivery                     |
+| Node.js version                       | Shopify version                                               |
+| ------------------------------------- | ------------------------------------------------------------- |
+| `products.json`                       | Products, collections and tags in the Admin                   |
+| HTML templates with `{%PLACEHOLDER%}` | Liquid sections and templates (`{{ product.title }}`)         |
+| Custom routing in `app.js`            | Shopify routes (`/collections/all`, `/collections/skin-care`) |
+| `localStorage` cart                   | Shopify's server-side cart                                    |
+| Hand-calculated 10% tax               | Shopify tax and shipping settings                             |
+| Hand-built checkout                   | Shopify checkout with Cash on Delivery                        |
 
 Building the platform myself first meant I understood what Shopify handles for me, and where theme code (Liquid, CSS, JavaScript) adds value.
 
