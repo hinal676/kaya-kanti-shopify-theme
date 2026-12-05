@@ -99,7 +99,7 @@ What it does:
 ### 5. Testing and quality
 
 - Tested the full purchase flow: home, collection, product, add to cart, cart, Cash on Delivery checkout, and the order appearing in Admin.
-- Checked responsive behaviour with Chrome DevTools at 360, 768 and 1440 px.
+- Checked responsive behavior with Chrome DevTools across mobile (360×800), tablet (768×1024), and desktop (1440×900) viewports.
 - Ran Lighthouse (mobile) on the live store:
 
 | Page    | Performance | Accessibility | Best Practices | SEO     |
