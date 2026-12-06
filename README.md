@@ -46,16 +46,17 @@ A live Shopify storefront for **Kaya Kanti**, an Indian organic skincare and hai
 
 ### 1. Storefront, products and collections
 
-- Imported **18 products** (9 Skin Care, 9 Hair Care) into Shopify. I wrote a small script that converts my original `products.json` into Shopify's product CSV format (handles, size variants, SKUs, tags, SEO fields, alt text), then imported it through the Admin.
+- Imported **18 products** (9 Skin Care, 9 Hair Care) into Shopify through the Admin.
 - Created two **automated collections**, Skin Care and Hair Care, driven by product tags, so a newly tagged product appears in its collection without manual work.
 - Configured the store for India: INR currency, Cash on Delivery as a manual payment method, a free-shipping rate above Rs. 999 with a flat rate below it, and store policy pages.
 
 ### 2. Dawn theme customization
 
-- Started from Shopify's **Dawn** theme and applied the Kaya Kanti brand: purple, gold, ivory and cream colour schemes, Playfair Display typography, logo, favicon, and navigation.
-- Built the homepage from sections: slideshow hero, product collections, a "Why Kaya Kanti" benefits row, testimonials, a call to action, and footer.
+- Started from Shopify's **Dawn** theme and applied the Kaya Kanti brand: purple, gold, ivory and cream colour schemes, DM Serif Display headings, Assistant body text, logo, favicon, and navigation.
+- Configured the homepage in `templates/index.json` with an image-banner hero, Dawn's featured-products section, and the custom Skin Care and Hair Care collection sections.
 - Product pages show description, ingredients and benefits, size selector, and add to cart. Layouts were checked at 360, 768 and 1440 px and adjusted for mobile.
-- Added a small stylesheet (`assets/kaya-kanti.css`) for brand details that theme settings cannot control, such as gold borders, card hover effects and letter spacing.
+- Added a small stylesheet (`assets/kaya-kanti.css`) for heading letter spacing, card hover effects and uppercase buttons.
+- Added `assets/standard-actions-override.js` to refresh Dawn's cart UI after Shopify Standard Actions updates the cart.
 
 ### 3. Custom Liquid section: KK Featured Collection
 
@@ -63,23 +64,40 @@ A live Shopify storefront for **Kaya Kanti**, an Indian organic skincare and hai
 
 What it does:
 
-- **Configurable schema:** heading, collection picker, number of products, desktop columns and button label, so a non-developer can change it without touching code.
-- **Dynamic output:** loops over `collection.products` with a limit and prints name, price and a sale price if a compare-at price exists.
-- **Performance:** responsive images with `image_url`, `srcset`/`sizes` and `loading='lazy'`, so phones download smaller files.
-- **Safety and fallbacks:** `escape` on text output, a message if no collection is selected, and an empty-state message if the collection has no products.
+- **Configurable schema:** heading, collection picker, product limit, desktop columns, button label, color scheme and vertical padding.
+- **Dynamic output:** loops over the selected collection's products up to the configured limit and delegates regular, sale and compare-at price presentation to Dawn's `price` snippet.
+- **Responsive images:** uses `image_url` with 300, 600 and 900 pixel `srcset` candidates, a `sizes` hint, intrinsic dimensions and lazy loading. Image markup is omitted when a product has no featured image.
+- **Escaping and fallbacks:** escapes the section heading, button label and image alt text; displays a message when no collection is selected and an empty state when the selected collection has no products.
 - **Presets:** makes the section appear in the "Add section" list in the editor.
+
+The product loop in the section:
 
 ```liquid
 {%- for product in cl.products limit: section.settings.limit -%}
   {%- assign img = product.featured_image -%}
   <li class='kk-card'>
     <a href='{{ product.url }}'>
-      <img src='{{ img | image_url: width: 600 }}'
-           srcset='{{ img | image_url: width: 300 }} 300w, {{ img | image_url: width: 600 }} 600w'
-           alt='{{ img.alt | default: product.title | escape }}' loading='lazy'>
-      <h3>{{ product.title }}</h3>
+      {%- if img -%}
+        <div class='kk-card__media'>
+          <img
+            src='{{ img | image_url: width: 600 }}'
+            srcset='{{ img | image_url: width: 300 }} 300w, {{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 900 }} 900w'
+            sizes='(min-width: 990px) 22vw, 46vw'
+            width='{{ img.width }}'
+            height='{{ img.height }}'
+            alt='{{ img.alt | default: product.title | escape }}'
+            loading='lazy'
+          >
+        </div>
+      {%- endif -%}
+      <h3 class='kk-card__title h5'>{{ product.title }}</h3>
     </a>
+    <div class='kk-card__price'>
+      {% render 'price', product: product %}
+    </div>
   </li>
+{%- else -%}
+  <li>No products in this collection yet.</li>
 {%- endfor -%}
 ```
 
@@ -96,23 +114,27 @@ What it does:
   | Castor Oil Overnight Serum (100 ml) — Image 2 | 767.77 KB | 32.63 KB | ~95.7% |
   | Onion Black Seed Hair Oil (100 ml) | 387 KB | 36.03 KB | ~90.7% |
 
-### 5. Testing and quality
+### 5. Google Analytics 4
+
+- Created the **Kaya Kanti - Shopify Store** GA4 property with one web data stream, **Kaya Kanti Storefront**, for `https://f9a9te-fc.myshopify.com`.
+- Connected the Shopify store through the Google & YouTube app and completed the tag setup.
+- Set up measurement to help analyze storefront engagement and the purchase journey, supporting sales and customer-retention decisions.
+- **Validation pending:** verify incoming data and ecommerce event coverage in Google Analytics before reporting tracked events or business results.
+
+### 6. Testing and quality
 
 - Tested the full purchase flow: home, collection, product, add to cart, cart, Cash on Delivery checkout, and the order appearing in Admin.
 - Checked responsive behaviour with Chrome DevTools at 360, 768 and 1440 px.
 - Ran Lighthouse (mobile) on the live store:
 
-| Page    | Performance | Accessibility | Best Practices | SEO     |
-| ------- | ----------- | ------------- | -------------- | ------- |
-| Home    | `<85>`      | `<97>`        | `<96>`         | `<100>` |
-| Product | `<83>`      | `<90>`        | `<96>`         | `<100>` |
+| Page    | Performance | Accessibility | Best Practices | SEO |
+| ------- | ----------- | ------------- | -------------- | --- |
+| Home    | 85          | 97            | 96             | 100 |
+| Product | 83          | 90            | 96             | 100 |
 
-| Homepage Audit                                                                   |
-| -------------------------------------------------------------------------------- |
-| ![Homepage Lighthouse Audit](screenshots/lighthouse-homepage-mobile.png)         |
-| Product Page Audit                                                               |
-| ---                                                                              |
-| ![Product Page Lighthouse Audit](screenshots/lighthouse-product-page-mobile.png) |
+| Homepage Lighthouse audit                                                | Product-page Lighthouse audit                                                    |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| ![Homepage Lighthouse audit](screenshots/lighthouse-homepage-mobile.png) | ![Product-page Lighthouse audit](screenshots/lighthouse-product-page-mobile.png) |
 
 ---
 
@@ -133,7 +155,7 @@ Building the platform myself first meant I understood what Shopify handles for m
 
 ## Tech stack
 
-Shopify, Dawn theme (Online Store 2.0), Liquid, HTML5, CSS3, JavaScript, Git and GitHub, Chrome DevTools and Lighthouse, Node.js (data conversion script).
+Shopify, Dawn theme (Online Store 2.0), Liquid, HTML5, CSS3, JavaScript, Git and GitHub, Google Analytics 4, Chrome DevTools and Lighthouse, Node.js.
 
 ## Repository structure
 
@@ -148,8 +170,9 @@ layout/
   theme.liquid                    <- loads kaya-kanti.css (edited)
 sections/
   kk-featured-collection.liquid   <- custom section (mine)
-snippets/
-templates/                        <- JSON templates (homepage, product, collection)
+snippets/                         <- Dawn snippets
+templates/
+  index.json                      <- homepage sections and settings (edited)
 ```
 
 Everything else is unmodified Dawn code (MIT licensed by Shopify).
@@ -157,10 +180,10 @@ Everything else is unmodified Dawn code (MIT licensed by Shopify).
 ## Workflow
 
 1. Downloaded the published theme as a ZIP from the Shopify Admin.
-2. Created this GitHub repository and pushed the theme with Git.
-3. Wrote the custom section and CSS locally in VS Code.
-4. Committed and pushed changes to GitHub; the updated theme code then appeared in the Shopify theme editor.
-5. Added and configured the custom section in the theme editor, then published the theme.
+2. Added the theme files to this GitHub repository for version control.
+3. Connected the repository to Shopify using the GitHub integration, which created a separate connected theme in the Shopify Admin.
+4. Edited and configured the connected theme in Shopify; developed the custom section and CSS locally in VS Code.
+5. Published the connected theme using Shopify Admin's Publish action.
 
 ## What I learned
 
@@ -174,8 +197,7 @@ Everything else is unmodified Dawn code (MIT licensed by Shopify).
 
 - Move ingredients and benefits into product metafields and render them with a snippet.
 - Add a free-shipping progress bar using the Cart AJAX API.
-- Set up URL redirects for changed handles and legacy paths.
-- Connect Google Analytics 4 and track add-to-cart and checkout events.
+- Verify GA4 data collection and confirm add-to-cart, checkout and purchase event coverage.
 - Add product reviews and storefront filters (Search and Discovery).
 
 ---
