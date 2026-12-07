@@ -49,8 +49,8 @@
             </a>
             <div class='kk-card__price'>
               {%- comment -%} Dawn's own price snippet keeps sale/compare-at styling consistent. {%- endcomment -%}
+               <p>{{ product.vendor }}</p>
               {% render 'price', product: product %}
-              <p>{{ product.vendor }}</p>
             </div>
           </li>
         {%- else -%}
